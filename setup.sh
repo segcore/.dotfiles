@@ -19,14 +19,13 @@ fi
 # Needs a manual pathname expansion for ~
 source "${bash_location/\~/$HOME}"
 
+ln -svT ~/.dotfiles/tmux ~/.config/tmux
+ln -svT ~/.dotfiles/git/ ~/.config/git
+ln -svT ~/.dotfiles/kitty ~/.config/kitty
+
 if [ ! -d ~/.tmux/plugins/tpm ]; then
 	git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 fi
 if [ ! -d ~/.config/tmux/plugins/catppuccin/tmux ]; then
 	git clone -b v0.3 https://github.com/catppuccin/tmux.git ~/.config/tmux/plugins/catppuccin/tmux
 fi
-
-ln -svT ~/.dotfiles/git/ ~/.config/git
-ln -svT ~/.dotfiles/tmux ~/.config/tmux
-ln -svT ~/.dotfiles/kitty ~/.config/kitty
-
